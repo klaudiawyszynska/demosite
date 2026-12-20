@@ -1,0 +1,1242 @@
+<!DOCTYPE html>
+<html lang="pl" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sensoplastyka – Zajęcia pełne wrażeń</title>
+    
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <!-- Google Fonts: Fredoka (nagłówki) & Nunito (tekst) -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@400;500;600;700&family=Nunito:wght@400;600;700;800&display=swap" rel="stylesheet">
+    
+    <!-- Font Awesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+
+    <!-- Konfiguracja Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        display: ['Fredoka', 'sans-serif'],
+                        body: ['Nunito', 'sans-serif'],
+                    },
+                    colors: {
+                        cream: '#FFFDF7',
+                        warmYellow: '#FFD166',
+                        coral: '#FF7E67',
+                        mint: '#4ECDC4',
+                        skyBlue: '#56CFE1',
+                        softLavender: '#B8C0FF',
+                        darkText: '#2D3748',
+                        sage: '#7EA172',
+                        sageLight: '#E8F0E5',
+                        softSky: '#6BAED6',
+                        warmBeige: '#F7F3EB',
+                    },
+                    animation: {
+                        'float': 'float 6s ease-in-out infinite',
+                        'float-delayed': 'float 7s ease-in-out 2s infinite',
+                        'wiggle': 'wiggle 3s ease-in-out infinite',
+                        'blob': 'blob 10s infinite alternate',
+                    },
+                    keyframes: {
+                        float: {
+                            '0%, 100%': { transform: 'translateY(0px) rotate(0deg)' },
+                            '50%': { transform: 'translateY(-16px) rotate(4deg)' },
+                        },
+                        wiggle: {
+                            '0%, 100%': { transform: 'rotate(-3deg)' },
+                            '50%': { transform: 'rotate(3deg)' },
+                        },
+                        blob: {
+                            '0%': { borderRadius: '42% 58% 70% 30% / 45% 45% 55% 55%' },
+                            '100%': { borderRadius: '60% 40% 30% 70% / 60% 30% 70% 40%' },
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+
+    <style>
+        body {
+            background-color: #FFFDF7;
+            color: #2D3748;
+            overflow-x: hidden;
+        }
+        /* Niestandardowe style dla organicznych kształtów */
+        .organic-blob {
+            border-radius: 42% 58% 70% 30% / 45% 45% 55% 55%;
+        }
+        .paint-shadow {
+            box-shadow: 0 10px 25px -5px rgba(255, 126, 103, 0.25), 0 8px 10px -6px rgba(255, 209, 102, 0.25);
+        }
+        .canvas-container {
+            touch-action: none; /* Zapobiega przewijaniu strony podczas malowania palcem */
+        }
+        /* Płynne przejście dla modala */
+        .modal-enter {
+            animation: modalFadeIn 0.25s ease-out forwards;
+        }
+        @keyframes modalFadeIn {
+            from { opacity: 0; transform: scale(0.92); }
+            to { opacity: 1; transform: scale(1); }
+        }
+        /* Animacje przełączania zakładek i motywu */
+        body.theme-joga {
+            background-color: #F7F3EB;
+        }
+        .tab-panel-enter {
+            animation: tabFadeIn 0.35s ease-out forwards;
+        }
+        @keyframes tabFadeIn {
+            from { opacity: 0; transform: translateY(10px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        /* Animacja koła oddechowego */
+        .breathing-circle {
+            transition: transform 4s cubic-bezier(0.4, 0, 0.2, 1), background-color 1s ease;
+        }
+    </style>
+</head>
+<body id="page-body" class="font-body antialiased selection:bg-warmYellow selection:text-darkText transition-colors duration-500">
+
+    <!-- ==================== NAWIGACJA (STICKY NAVBAR) ==================== -->
+    <header id="site-header" class="sticky top-0 z-50 bg-cream/90 backdrop-blur-md border-b border-warmYellow/30 shadow-sm transition-all duration-300">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between items-center h-20 gap-4">
+                
+                <!-- Logo -->
+                <button type="button" onclick="switchTab('sensoplastyka', true)" class="flex items-center gap-3 group focus:outline-none text-left">
+                    <div id="logo-icon-wrap" class="w-11 h-11 sm:w-12 sm:h-12 rounded-2xl bg-gradient-to-br from-coral via-warmYellow to-mint flex items-center justify-center shadow-md group-hover:scale-105 transition-all duration-300">
+                        <svg id="logo-svg" class="w-6 h-6 sm:w-7 sm:h-7 text-white" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+                            <path d="M12 2C9.5 2 8.2 4.1 7.6 5.5C6.1 4.4 3.8 4.8 2.9 6.6C2.1 8.3 2.9 10.4 4.5 11.2C2.8 12.1 2.2 14.3 3.2 16C4.1 17.5 5.9 18 7.4 17.3C7.2 19.3 8.6 21.3 10.7 21.8C12.8 22.3 14.9 21 15.6 19C17.2 20 19.4 19.5 20.4 17.8C21.3 16.2 20.9 14.2 19.5 13.1C21.2 12.1 21.8 9.8 20.8 8C19.8 6.3 17.7 5.7 16 6.6C15.5 4.1 14 2 12 2ZM9.5 11C10.3 11 11 11.7 11 12.5C11 13.3 10.3 14 9.5 14C8.7 14 8 13.3 8 12.5C8 11.7 8.7 11 9.5 11ZM14.5 9C15.3 9 16 9.7 16 10.5C16 11.3 15.3 12 14.5 12C13.7 12 13 11.3 13 10.5C13 9.7 13.7 9 14.5 9ZM13 15.5C13.8 15.5 14.5 16.2 14.5 17C14.5 17.8 13.8 18.5 13 18.5C12.2 18.5 11.5 17.8 11.5 17C11.5 16.2 12.2 15.5 13 15.5Z"/>
+                        </svg>
+                    </div>
+                    <span id="logo-text" class="font-display text-xl sm:text-2xl font-bold tracking-tight text-darkText hidden sm:inline">
+                        Senso<span class="text-coral">plastyka</span>
+                    </span>
+                </button>
+
+                <!-- Przełącznik zakładek SPA (Desktop & Tablet) -->
+                <div class="flex items-center bg-white/90 p-1.5 rounded-full shadow-inner border border-gray-200/80">
+                    <button type="button" id="tab-btn-sensoplastyka" onclick="switchTab('sensoplastyka')" class="px-4 sm:px-5 py-2 rounded-full font-display font-semibold text-sm sm:text-base transition-all duration-300 bg-coral text-white shadow-md">
+                        <i class="fa-solid fa-paintbrush mr-1.5"></i>Sensoplastyka
+                    </button>
+                    <button type="button" id="tab-btn-joga" onclick="switchTab('joga')" class="px-4 sm:px-5 py-2 rounded-full font-display font-semibold text-sm sm:text-base transition-all duration-300 text-gray-600 hover:text-sage">
+                        <i class="fa-solid fa-spa mr-1.5"></i>Joga dla dzieci
+                    </button>
+                </div>
+
+                <!-- Przycisk CTA desktop -->
+                <div class="hidden lg:block">
+                    <a href="#zapisy" id="header-cta" class="inline-flex items-center gap-2 bg-coral hover:bg-[#ff6a50] text-white font-display font-semibold px-6 py-2.5 rounded-full shadow-lg shadow-coral/30 hover:shadow-xl hover:-translate-y-0.5 transition-all duration-200">
+                        <i class="fa-solid fa-heart"></i>
+                        Zapisz dziecko
+                    </a>
+                </div>
+
+                <!-- Hamburger Menu (Mobile) -->
+                <button id="mobile-menu-btn" aria-label="Otwórz menu" class="lg:hidden p-2.5 rounded-xl bg-warmYellow/20 text-darkText hover:bg-warmYellow/40 transition-colors focus:outline-none">
+                    <i id="menu-icon" class="fa-solid fa-bars text-xl"></i>
+                </button>
+            </div>
+        </div>
+
+        <!-- Rozwijane menu mobilne -->
+        <div id="mobile-menu" class="hidden lg:hidden bg-cream border-t border-warmYellow/30 px-4 pt-3 pb-6 space-y-2 shadow-lg">
+            <button type="button" onclick="switchTab('sensoplastyka', true)" class="mobile-link w-full text-left block px-4 py-3 rounded-xl font-bold text-gray-700 hover:bg-coral/10 hover:text-coral transition-colors">
+                <i class="fa-solid fa-paintbrush mr-2 text-coral"></i>Sensoplastyka
+            </button>
+            <button type="button" onclick="switchTab('joga', true)" class="mobile-link w-full text-left block px-4 py-3 rounded-xl font-bold text-gray-700 hover:bg-sageLight hover:text-sage transition-colors">
+                <i class="fa-solid fa-spa mr-2 text-sage"></i>Joga dla dzieci
+            </button>
+            <div class="border-t border-gray-200/70 my-2 pt-2">
+                <a href="#zapisy" class="mobile-link block text-center bg-coral text-white font-display font-semibold px-6 py-3 rounded-full shadow-md">
+                    Zapisz dziecko
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- ==================== ZAKŁADKA 1: SENSOPLASTYKA ==================== -->
+    <main id="panel-sensoplastyka" class="tab-panel-enter">
+    <!-- ==================== SEKCJA HERO ==================== -->
+    <section id="o-zajeciach" class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+        <!-- Organiczne bloby w tle -->
+        <div class="absolute top-0 left-0 w-72 h-72 bg-warmYellow/25 organic-blob animate-blob -translate-x-1/3 -translate-y-1/4 pointer-events-none"></div>
+        <div class="absolute bottom-0 right-0 w-96 h-96 bg-mint/20 organic-blob animate-blob translate-x-1/4 translate-y-1/4 pointer-events-none"></div>
+        <div class="absolute top-1/2 right-1/3 w-48 h-48 bg-coral/15 organic-blob animate-float-delayed pointer-events-none"></div>
+
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                
+                <!-- Tekst Hero -->
+                <div class="lg:col-span-6 text-center lg:text-left">
+                    <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-warmYellow/50 text-sm font-extrabold text-coral mb-6">
+                        <i class="fa-solid fa-sparkles text-warmYellow"></i>
+                        Twórcza zabawa wszystkimi zmysłami
+                    </div>
+                    
+                    <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-darkText leading-tight mb-6">
+                        Sensoplastyka
+                    </h1>
+                    
+                    <p class="text-xl sm:text-2xl text-gray-600 font-semibold leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0">
+                        Zajęcia pełne wrażeń: dzieci malują, lepią i badają różne faktury.
+                    </p>
+                    
+                    <!-- Przyciski CTA -->
+                    <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                        <a href="#zapisy" class="inline-flex items-center justify-center gap-2.5 bg-coral hover:bg-[#ff6a50] text-white font-display font-semibold text-lg px-8 py-4 rounded-full paint-shadow hover:-translate-y-1 transition-all duration-300">
+                            <i class="fa-solid fa-heart"></i>
+                            Zapisz na zajęcia
+                        </a>
+                        <a href="#co-robimy" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-warmYellow/20 text-darkText border-2 border-warmYellow font-display font-semibold text-lg px-8 py-4 rounded-full shadow-sm hover:-translate-y-1 transition-all duration-300">
+                            <i class="fa-solid fa-palette text-mint"></i>
+                            Zobacz, co robimy
+                        </a>
+                    </div>
+
+                    <!-- Małe tagi pod CTA -->
+                    <div class="mt-10 flex flex-wrap gap-3 justify-center lg:justify-start text-sm font-bold text-gray-600">
+                        <span class="flex items-center gap-2 bg-white/80 px-3.5 py-2 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-check-circle text-mint"></i> Bezpieczne, naturalne masy
+                        </span>
+                        <span class="flex items-center gap-2 bg-white/80 px-3.5 py-2 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-check-circle text-coral"></i> Małe grupy
+                        </span>
+                        <span class="flex items-center gap-2 bg-white/80 px-3.5 py-2 rounded-xl shadow-sm">
+                            <i class="fa-solid fa-check-circle text-skyBlue"></i> Indywidualne podejście
+                        </span>
+                    </div>
+                </div>
+
+                <!-- Kreatywna ilustracja z animowanymi kształtami -->
+                <div class="lg:col-span-6 relative flex justify-center items-center min-h-[360px] sm:min-h-[440px]">
+                    <!-- Centralny organiczny kształt -->
+                    <div class="relative w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-br from-warmYellow via-coral/80 to-mint organic-blob animate-blob p-6 flex items-center justify-center shadow-2xl">
+                        <!-- Wewnętrzna karta artystyczna -->
+                        <div class="bg-white/95 w-full h-full rounded-[38%_62%_63%_37%/41%_44%_56%_59%] flex flex-col items-center justify-center p-6 text-center shadow-inner">
+                            <div class="flex gap-2 mb-3">
+                                <span class="w-4 h-4 rounded-full bg-coral animate-bounce" style="animation-delay: 0s;"></span>
+                                <span class="w-4 h-4 rounded-full bg-warmYellow animate-bounce" style="animation-delay: 0.15s;"></span>
+                                <span class="w-4 h-4 rounded-full bg-mint animate-bounce" style="animation-delay: 0.3s;"></span>
+                                <span class="w-4 h-4 rounded-full bg-skyBlue animate-bounce" style="animation-delay: 0.45s;"></span>
+                            </div>
+                            <i class="fa-solid fa-hands text-6xl sm:text-7xl text-coral mb-3 animate-wiggle"></i>
+                            <span class="font-display text-2xl font-bold text-darkText">Brudne ręce</span>
+                            <span class="font-display text-lg font-medium text-mint">= szczęśliwe dziecko!</span>
+                        </div>
+                    </div>
+
+                    <!-- Unosząca się ikonka 1: Farba -->
+                    <div class="absolute top-2 left-4 sm:left-10 bg-white p-4 rounded-3xl shadow-xl border-2 border-coral/30 animate-float">
+                        <i class="fa-solid fa-palette text-3xl text-coral"></i>
+                    </div>
+
+                    <!-- Unosząca się ikonka 2: Pędzel -->
+                    <div class="absolute bottom-4 left-2 sm:left-6 bg-white p-4 rounded-3xl shadow-xl border-2 border-skyBlue/40 animate-float-delayed">
+                        <i class="fa-solid fa-paintbrush text-3xl text-skyBlue"></i>
+                    </div>
+
+                    <!-- Unosząca się ikonka 3: Liść (materiały naturalne) -->
+                    <div class="absolute top-8 right-2 sm:right-8 bg-white p-4 rounded-3xl shadow-xl border-2 border-mint/40 animate-float-delayed">
+                        <i class="fa-solid fa-leaf text-3xl text-mint"></i>
+                    </div>
+
+                    <!-- Unosząca się ikonka 4: Klepsydra/Piasek (piasek kinetyczny) -->
+                    <div class="absolute bottom-6 right-4 sm:right-10 bg-white p-4 rounded-3xl shadow-xl border-2 border-warmYellow/60 animate-float">
+                        <i class="fa-solid fa-shapes text-3xl text-warmYellow"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA „CO ROBIMY?” ==================== -->
+    <section id="co-robimy" class="py-20 bg-white/70 relative overflow-hidden">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            
+            <!-- Nagłówek sekcji -->
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-coral font-extrabold uppercase tracking-wider text-sm bg-coral/10 px-4 py-1.5 rounded-full">
+                    Aktywności
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-darkText mt-4 mb-4">
+                    Co robimy?
+                </h2>
+                <p class="text-lg text-gray-600 font-semibold">
+                    Kliknij wybraną kartę, aby odkryć więcej szczegółów i zobaczyć, jak wyglądają nasze twórcze zabawy.
+                </p>
+            </div>
+
+            <!-- Siatka 3 interaktywnych kart -->
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-8">
+                
+                <!-- Karta 1 -->
+                <div onclick="openActivityModal('malowanie')" class="group cursor-pointer bg-cream rounded-[2rem] p-8 border-2 border-coral/20 hover:border-coral shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-coral/15 text-coral flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fa-solid fa-hand-sparkles"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-darkText mb-3">
+                            Malowanie rękami jak i różnymi przyborami
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Eksperymentujemy z kolorami używając dłoni, gąbek, wałków, stempli z warzyw oraz nietypowych pędzli.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center text-coral font-bold gap-2 group-hover:gap-3 transition-all">
+                        Zobacz szczegóły <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Karta 2 -->
+                <div onclick="openActivityModal('masy')" class="group cursor-pointer bg-cream rounded-[2rem] p-8 border-2 border-mint/30 hover:border-mint shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-mint/15 text-mint flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:-rotate-6 transition-transform duration-300">
+                            <i class="fa-solid fa-cloud-meatball"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-darkText mb-3">
+                            Zabawy masami sensorycznymi: pianka, kisiel, piasek kinetyczny
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Przesypujemy, ugniatamy, ściskamy i tworzymy budowle z miękkich, pachnących oraz bezpiecznych mas.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center text-mint font-bold gap-2 group-hover:gap-3 transition-all">
+                        Zobacz szczegóły <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+                <!-- Karta 3 -->
+                <div onclick="openActivityModal('naturalne')" class="group cursor-pointer bg-cream rounded-[2rem] p-8 border-2 border-warmYellow/40 hover:border-warmYellow shadow-md hover:shadow-xl hover:-translate-y-2 transition-all duration-300 flex flex-col justify-between">
+                    <div>
+                        <div class="w-16 h-16 rounded-2xl bg-warmYellow/25 text-amber-600 flex items-center justify-center text-3xl mb-6 group-hover:scale-110 group-hover:rotate-6 transition-transform duration-300">
+                            <i class="fa-solid fa-seedling"></i>
+                        </div>
+                        <h3 class="font-display text-2xl font-bold text-darkText mb-3">
+                            Prace z materiałów naturalnych i recyklingowych
+                        </h3>
+                        <p class="text-gray-600 leading-relaxed">
+                            Nadajemy drugie życie kartonom, rolkom i nakrętkom oraz tworzymy kompozycje z szyszek, liści i patyków.
+                        </p>
+                    </div>
+                    <div class="mt-6 flex items-center text-amber-600 font-bold gap-2 group-hover:gap-3 transition-all">
+                        Zobacz szczegóły <i class="fa-solid fa-arrow-right"></i>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA „CO DAJĄ ZAJĘCIA?” (KORZYŚCI) ==================== -->
+    <section id="korzysci" class="py-20 relative">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center max-w-3xl mx-auto mb-16">
+                <span class="text-mint font-extrabold uppercase tracking-wider text-sm bg-mint/10 px-4 py-1.5 rounded-full">
+                    Wsparcie rozwoju
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-darkText mt-4 mb-4">
+                    Co dają zajęcia?
+                </h2>
+                <p class="text-lg text-gray-600 font-semibold">
+                    Poprzez swobodną zabawę wspieramy naturalny rozwój dziecka w bezpiecznej i pełnej akceptacji przestrzeni.
+                </p>
+            </div>
+
+            <!-- Siatka 4 kolorowych kart -->
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                
+                <!-- Korzyść 1 -->
+                <div class="bg-gradient-to-br from-[#FFF3D6] to-[#FFE5A8] rounded-[2rem] p-7 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-warmYellow/40">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-amber-500 text-2xl shadow-sm mb-5">
+                        <i class="fa-solid fa-puzzle-piece"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                        Rozwój motoryki małej i koordynacji ręka–oko
+                    </h3>
+                </div>
+
+                <!-- Korzyść 2 -->
+                <div class="bg-gradient-to-br from-[#FFE4DF] to-[#FFCCC2] rounded-[2rem] p-7 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-coral/30">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-coral text-2xl shadow-sm mb-5">
+                        <i class="fa-solid fa-heart-pulse"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                        Wyciszenie i rozładowanie emocji
+                    </h3>
+                </div>
+
+                <!-- Korzyść 3 -->
+                <div class="bg-gradient-to-br from-[#DCF7F5] to-[#BCEEE9] rounded-[2rem] p-7 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-mint/40">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-teal-600 text-2xl shadow-sm mb-5">
+                        <i class="fa-solid fa-lightbulb"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                        Kreatywność i swobodne wyrażanie siebie
+                    </h3>
+                </div>
+
+                <!-- Korzyść 4 -->
+                <div class="bg-gradient-to-br from-[#E2F4FA] to-[#C2EAF7] rounded-[2rem] p-7 shadow-md hover:shadow-lg hover:-translate-y-1 transition-all duration-300 border border-skyBlue/40">
+                    <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-sky-600 text-2xl shadow-sm mb-5">
+                        <i class="fa-solid fa-feather-pointed"></i>
+                    </div>
+                    <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                        Oswajanie z nowymi doświadczeniami zmysłowymi
+                    </h3>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== SEKCJA „KTO PROWADZI?” ==================== -->
+    <section id="prowadzaca" class="py-20 bg-white/80 relative overflow-hidden">
+        <div class="absolute -left-20 top-10 w-64 h-64 bg-softLavender/25 organic-blob animate-blob pointer-events-none"></div>
+
+        <div class="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+            <div class="bg-cream rounded-[2.5rem] p-8 sm:p-12 lg:p-16 shadow-xl border-2 border-warmYellow/30 grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                
+                <!-- Miejsce na zdjęcie / awatar prowadzącej -->
+                <div class="lg:col-span-5 flex justify-center">
+                    <div class="relative">
+                        <div class="w-56 h-56 sm:w-72 sm:h-72 rounded-[3rem] bg-gradient-to-tr from-mint via-skyBlue to-warmYellow p-2 shadow-lg rotate-2 hover:rotate-0 transition-transform duration-500">
+                            <div class="w-full h-full bg-white rounded-[2.6rem] overflow-hidden flex items-center justify-center relative">
+                                <img 
+                                    src="https://placehold.co/400x400/FFE5A8/2D3748?text=Prowadzaca" 
+                                    alt="Nauczyciel i pedagog specjalny prowadzący zajęcia Sensoplastyki"
+                                    class="w-full h-full object-cover"
+                                    onerror="this.style.display='none'; this.nextElementSibling.classList.remove('hidden');"
+                                >
+                                <!-- Fallback SVG Avatar -->
+                                <div class="hidden flex-col items-center justify-center text-coral">
+                                    <i class="fa-solid fa-user-graduate text-6xl mb-2"></i>
+                                    <span class="font-display font-bold text-darkText">Prowadząca</span>
+                                </div>
+                            </div>
+                        </div>
+                        <!-- Plakietka -->
+                        <div class="absolute -bottom-4 -right-4 bg-coral text-white font-display font-semibold px-5 py-2.5 rounded-2xl shadow-lg flex items-center gap-2 -rotate-3">
+                            <i class="fa-solid fa-star text-warmYellow"></i>
+                            Pedagog specjalny
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Treść -->
+                <div class="lg:col-span-7 text-center lg:text-left">
+                    <span class="text-coral font-extrabold uppercase tracking-wider text-sm bg-coral/10 px-4 py-1.5 rounded-full">
+                        Opieka i wsparcie
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-darkText mt-4 mb-6">
+                        Kto prowadzi?
+                    </h2>
+                    <p class="text-lg sm:text-xl text-gray-700 leading-relaxed font-semibold mb-8">
+                        Zajęcia prowadzi nauczyciel i pedagog specjalny, który dba o to, by każde dziecko czuło się bezpiecznie i pracowało we własnym tempie – także dzieci o specjalnych potrzebach.
+                    </p>
+
+                    <!-- Wyróżnione atuty -->
+                    <div class="flex flex-wrap gap-3 justify-center lg:justify-start">
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl shadow-sm border border-mint/30 font-bold text-darkText">
+                            <i class="fa-solid fa-shield-heart text-mint text-xl"></i>
+                            Bezpieczna atmosfera
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl shadow-sm border border-warmYellow/50 font-bold text-darkText">
+                            <i class="fa-solid fa-clock text-amber-500 text-xl"></i>
+                            Indywidualne tempo
+                        </div>
+                        <div class="flex items-center gap-2.5 bg-white px-4 py-3 rounded-2xl shadow-sm border border-coral/30 font-bold text-darkText">
+                            <i class="fa-solid fa-hands-holding-child text-coral text-xl"></i>
+                            Wsparcie pedagoga specjalnego
+                        </div>
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== INTERAKTYWNA TABLICA MALOWANIA PALCEM ==================== -->
+    <section id="tablica" class="py-20 relative">
+        <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="text-center max-w-2xl mx-auto mb-10">
+                <span class="text-skyBlue font-extrabold uppercase tracking-wider text-sm bg-skyBlue/15 px-4 py-1.5 rounded-full">
+                    Mini-zabawa online
+                </span>
+                <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkText mt-3 mb-3">
+                    Tablica malowania palcem
+                </h2>
+                <p class="text-gray-600 font-semibold">
+                    Wypróbujcie razem z dzieckiem naszą wirtualną farbę! Wybierz kolor i maluj myszką lub palcem na ekranie.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] p-4 sm:p-6 shadow-xl border-4 border-warmYellow/40">
+                <!-- Pasek narzędzi -->
+                <div class="flex flex-wrap items-center justify-between gap-4 pb-4 mb-4 border-b border-gray-100">
+                    <!-- Wybór kolorów farb sensorycznych -->
+                    <div class="flex items-center gap-2.5 flex-wrap">
+                        <span class="text-sm font-bold text-gray-500 mr-1">Farba:</span>
+                        <button type="button" onclick="setBrushColor('#FF7E67', this)" aria-label="Kolor koralowy" class="color-btn w-9 h-9 rounded-full bg-[#FF7E67] ring-4 ring-offset-2 ring-coral transition-transform hover:scale-110"></button>
+                        <button type="button" onclick="setBrushColor('#FFD166', this)" aria-label="Kolor żółty" class="color-btn w-9 h-9 rounded-full bg-[#FFD166] ring-0 ring-offset-2 ring-warmYellow transition-transform hover:scale-110"></button>
+                        <button type="button" onclick="setBrushColor('#4ECDC4', this)" aria-label="Kolor miętowy" class="color-btn w-9 h-9 rounded-full bg-[#4ECDC4] ring-0 ring-offset-2 ring-mint transition-transform hover:scale-110"></button>
+                        <button type="button" onclick="setBrushColor('#56CFE1', this)" aria-label="Kolor błękitny" class="color-btn w-9 h-9 rounded-full bg-[#56CFE1] ring-0 ring-offset-2 ring-skyBlue transition-transform hover:scale-110"></button>
+                        <button type="button" onclick="setBrushColor('#B8C0FF', this)" aria-label="Kolor lawendowy" class="color-btn w-9 h-9 rounded-full bg-[#B8C0FF] ring-0 ring-offset-2 ring-softLavender transition-transform hover:scale-110"></button>
+                        <button type="button" onclick="setBrushColor('#5C4B51', this)" aria-label="Kolor czekoladowy" class="color-btn w-9 h-9 rounded-full bg-[#5C4B51] ring-0 ring-offset-2 ring-gray-500 transition-transform hover:scale-110"></button>
+                    </div>
+
+                    <!-- Grubość pędzla i czyszczenie -->
+                    <div class="flex items-center gap-4 flex-wrap">
+                        <label class="flex items-center gap-2 text-sm font-bold text-gray-600">
+                            <i class="fa-solid fa-brush text-coral"></i>
+                            <input id="brush-size" type="range" min="6" max="42" value="18" class="accent-coral cursor-pointer w-24">
+                        </label>
+                        <button type="button" onclick="clearCanvas()" class="inline-flex items-center gap-2 bg-gray-100 hover:bg-coral hover:text-white text-gray-700 font-bold text-sm px-4 py-2 rounded-full transition-colors">
+                            <i class="fa-solid fa-trash-can"></i>
+                            Wyczyść
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Płótno HTML5 Canvas -->
+                <div class="canvas-container relative w-full h-72 sm:h-96 bg-[#FFFDF9] rounded-3xl border-2 border-dashed border-gray-200 overflow-hidden cursor-crosshair">
+                    <canvas id="sensory-canvas" class="w-full h-full block"></canvas>
+                </div>
+            </div>
+        </div>
+    </section>
+    </main>
+
+    <!-- ==================== ZAKŁADKA 2: JOGA DLA DZIECI ==================== -->
+    <main id="panel-joga" class="hidden">
+        <!-- HERO JOGA -->
+        <section class="relative overflow-hidden pt-12 pb-20 lg:pt-20 lg:pb-28">
+            <div class="absolute top-0 left-0 w-72 h-72 bg-sage/20 organic-blob animate-blob -translate-x-1/3 -translate-y-1/4 pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-96 h-96 bg-softSky/20 organic-blob animate-blob translate-x-1/4 translate-y-1/4 pointer-events-none"></div>
+
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid grid-cols-1 lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-6 text-center lg:text-left">
+                        <div class="inline-flex items-center gap-2 bg-white px-4 py-2 rounded-full shadow-sm border border-sage/30 text-sm font-extrabold text-sage mb-6">
+                            <i class="fa-solid fa-spa"></i>
+                            Spokój, równowaga i radość ruchu
+                        </div>
+
+                        <h1 class="font-display text-5xl sm:text-6xl lg:text-7xl font-bold text-darkText leading-tight mb-6">
+                            Joga dla dzieci
+                        </h1>
+
+                        <p class="text-xl sm:text-2xl text-gray-600 font-semibold leading-relaxed mb-10 max-w-2xl mx-auto lg:mx-0">
+                            Ruch, oddech i wyobraźnia: bezpieczna zabawa, która uczy spokoju i dobrego kontaktu z ciałem.
+                        </p>
+
+                        <div class="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+                            <a href="#zapisy" class="inline-flex items-center justify-center gap-2.5 bg-sage hover:bg-[#6a8b5f] text-white font-display font-semibold text-lg px-8 py-4 rounded-full shadow-lg shadow-sage/30 hover:-translate-y-1 transition-all duration-300">
+                                <i class="fa-solid fa-heart"></i>
+                                Zapisz na jogę
+                            </a>
+                            <a href="#oddech" class="inline-flex items-center justify-center gap-2.5 bg-white hover:bg-sageLight text-darkText border-2 border-sage/40 font-display font-semibold text-lg px-8 py-4 rounded-full shadow-sm hover:-translate-y-1 transition-all duration-300">
+                                <i class="fa-solid fa-wind text-softSky"></i>
+                                Ćwicz oddech
+                            </a>
+                        </div>
+                    </div>
+
+                    <!-- Ilustracja Joga -->
+                    <div class="lg:col-span-6 relative flex justify-center items-center min-h-[340px] sm:min-h-[420px]">
+                        <div class="relative w-72 h-72 sm:w-96 sm:h-96 bg-gradient-to-br from-sage/80 via-softSky/70 to-sageLight organic-blob animate-blob p-6 flex items-center justify-center shadow-2xl">
+                            <div class="bg-white/95 w-full h-full rounded-[38%_62%_63%_37%/41%_44%_56%_59%] flex flex-col items-center justify-center p-6 text-center shadow-inner">
+                                <i class="fa-solid fa-spa text-6xl sm:text-7xl text-sage mb-3 animate-float"></i>
+                                <span class="font-display text-2xl font-bold text-darkText">Spokojny oddech</span>
+                                <span class="font-display text-lg font-medium text-softSky">i wesołe ciało!</span>
+                            </div>
+                        </div>
+                        <div class="absolute top-4 left-4 sm:left-10 bg-white p-4 rounded-3xl shadow-xl border-2 border-sage/30 animate-float">
+                            <i class="fa-solid fa-feather text-3xl text-sage"></i>
+                        </div>
+                        <div class="absolute bottom-6 right-4 sm:right-10 bg-white p-4 rounded-3xl shadow-xl border-2 border-softSky/40 animate-float-delayed">
+                            <i class="fa-solid fa-cloud text-3xl text-softSky"></i>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CO ROBIMY? (JOGA) -->
+        <section class="py-20 bg-white/75">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-sage font-extrabold uppercase tracking-wider text-sm bg-sageLight px-4 py-1.5 rounded-full">
+                        Przebieg zajęć
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-darkText mt-4 mb-4">
+                        Co robimy?
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-warmBeige rounded-[2rem] p-7 border-2 border-sage/20 hover:border-sage shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-sage/15 text-sage flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-book-open-reader"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Pozycje jogi w formie opowieści i zabaw
+                        </h3>
+                    </div>
+
+                    <div class="bg-warmBeige rounded-[2rem] p-7 border-2 border-softSky/25 hover:border-softSky shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-softSky/15 text-softSky flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-wind"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Proste ćwiczenia oddechowe
+                        </h3>
+                    </div>
+
+                    <div class="bg-warmBeige rounded-[2rem] p-7 border-2 border-sage/20 hover:border-sage shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-sage/15 text-sage flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-child-reaching"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Zabawy równoważne i rozciągające
+                        </h3>
+                    </div>
+
+                    <div class="bg-warmBeige rounded-[2rem] p-7 border-2 border-softSky/25 hover:border-softSky shadow-md hover:-translate-y-1 transition-all duration-300">
+                        <div class="w-14 h-14 rounded-2xl bg-softSky/15 text-softSky flex items-center justify-center text-2xl mb-5">
+                            <i class="fa-solid fa-moon"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Relaksacja i wyciszenie na zakończenie
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- CO DAJĄ ZAJĘCIA? (JOGA) -->
+        <section class="py-20">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto mb-16">
+                    <span class="text-softSky font-extrabold uppercase tracking-wider text-sm bg-softSky/15 px-4 py-1.5 rounded-full">
+                        Korzyści
+                    </span>
+                    <h2 class="font-display text-4xl sm:text-5xl font-bold text-darkText mt-4 mb-4">
+                        Co dają zajęcia?
+                    </h2>
+                </div>
+
+                <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <div class="bg-gradient-to-br from-[#E8F0E5] to-[#D4E6CE] rounded-[2rem] p-7 shadow-md border border-sage/30">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl shadow-sm mb-5">
+                            <i class="fa-solid fa-bullseye"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Lepsza koncentracja i świadomość ciała
+                        </h3>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-[#E3F1FA] to-[#CBE5F6] rounded-[2rem] p-7 shadow-md border border-softSky/30">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-softSky text-2xl shadow-sm mb-5">
+                            <i class="fa-solid fa-heart-circle-check"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Nauka radzenia sobie ze stresem i emocjami
+                        </h3>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-[#F4EFE6] to-[#E8DFD1] rounded-[2rem] p-7 shadow-md border border-sage/20">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-sage text-2xl shadow-sm mb-5">
+                            <i class="fa-solid fa-person-walking"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Wzmacnianie sprawności i elastyczności
+                        </h3>
+                    </div>
+
+                    <div class="bg-gradient-to-br from-[#E8F0E5] to-[#D9ECEE] rounded-[2rem] p-7 shadow-md border border-softSky/30">
+                        <div class="w-14 h-14 bg-white rounded-2xl flex items-center justify-center text-softSky text-2xl shadow-sm mb-5">
+                            <i class="fa-solid fa-people-group"></i>
+                        </div>
+                        <h3 class="font-display text-xl font-bold text-darkText leading-snug">
+                            Wspólna zabawa i współpraca w grupie
+                        </h3>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- KTO PROWADZI? (JOGA) -->
+        <section class="py-16 bg-white/75">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-warmBeige rounded-[2.5rem] p-8 sm:p-12 shadow-xl border-2 border-sage/25 text-center">
+                    <div class="w-16 h-16 rounded-2xl bg-sage text-white flex items-center justify-center text-3xl mx-auto mb-5 shadow-md">
+                        <i class="fa-solid fa-hands-holding-child"></i>
+                    </div>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkText mb-4">
+                        Kto prowadzi?
+                    </h2>
+                    <p class="text-lg sm:text-xl text-gray-700 leading-relaxed font-semibold max-w-3xl mx-auto">
+                        Zajęcia prowadzi nauczyciel i pedagog specjalny, który dba o to, by każde dziecko czuło się bezpiecznie i pracowało we własnym tempie – także dzieci o specjalnych potrzebach.
+                    </p>
+                </div>
+            </div>
+        </section>
+
+        <!-- INTERAKTYWNY KĄCIK SPOKOJNEGO ODDECHU -->
+        <section id="oddech" class="py-20">
+            <div class="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="bg-white rounded-[2.5rem] p-8 sm:p-12 shadow-xl border-4 border-sage/25 text-center">
+                    <span class="text-sage font-extrabold uppercase tracking-wider text-sm bg-sageLight px-4 py-1.5 rounded-full">
+                        Zabawa oddechowa
+                    </span>
+                    <h2 class="font-display text-3xl sm:text-4xl font-bold text-darkText mt-3 mb-3">
+                        Kącik spokojnego oddechu
+                    </h2>
+                    <p class="text-gray-600 font-semibold mb-10">
+                        „Dmuchamy w balonik” – naciśnij <strong>Start</strong> i oddychaj spokojnie razem z naszym kółkiem:
+                        gdy rośnie, bierzemy wdech noskiem; gdy się zatrzymuje, chwilkę czekamy; gdy maleje, dmuchamy powoli ustami.
+                    </p>
+
+                    <div class="flex flex-col items-center justify-center h-64 mb-8">
+                        <div id="breath-circle" class="breathing-circle w-36 h-36 rounded-full bg-sageLight border-4 border-sage/40 flex flex-col items-center justify-center shadow-lg">
+                            <span id="breath-text" class="font-display text-2xl font-bold text-sage">Gotowi?</span>
+                            <span id="breath-sub" class="text-sm font-bold text-gray-500 mt-1">Kliknij Start</span>
+                        </div>
+                    </div>
+
+                    <button type="button" id="breath-toggle-btn" onclick="toggleBreathing()" class="inline-flex items-center gap-2.5 bg-sage hover:bg-[#6a8b5f] text-white font-display font-bold text-lg px-10 py-3.5 rounded-full shadow-lg transition-all duration-300">
+                        <i class="fa-solid fa-play"></i>
+                        <span>Start</span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- ==================== SEKCJA „ZAPISY I KONTAKT” ==================== -->
+    <section id="zapisy" class="py-20 bg-gradient-to-b from-white/60 to-warmYellow/15 relative">
+        <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+            
+            <div class="text-center mb-12">
+                <span class="text-coral font-extrabold uppercase tracking-wider text-sm bg-coral/10 px-4 py-1.5 rounded-full">
+                    Dołącz do nas
+                </span>
+                <h2 class="font-display text-4xl sm:text-5xl font-bold text-darkText mt-4 mb-4">
+                    Zapisy i kontakt
+                </h2>
+                <p class="text-lg text-gray-600 font-semibold">
+                    Wypełnij krótki formularz zgłoszeniowy, a skontaktujemy się z Tobą w celu potwierdzenia terminu zajęć.
+                </p>
+            </div>
+
+            <div class="bg-white rounded-[2.5rem] p-6 sm:p-10 lg:p-12 shadow-xl border-2 border-warmYellow/30">
+                <form id="registration-form" novalidate class="space-y-6">
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Imię i nazwisko rodzica -->
+                        <div>
+                            <label for="parent-name" class="block text-sm font-bold text-gray-700 mb-2">
+                                Imię i nazwisko rodzica <span class="text-coral">*</span>
+                            </label>
+                            <input type="text" id="parent-name" name="parentName" required placeholder="np. Anna Kowalska"
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-mint focus:ring-4 focus:ring-mint/20 outline-none transition-all font-semibold">
+                            <p class="error-msg hidden text-xs text-coral font-bold mt-1.5">Proszę podać imię i nazwisko rodzica.</p>
+                        </div>
+
+                        <!-- Imię i wiek dziecka -->
+                        <div>
+                            <label for="child-info" class="block text-sm font-bold text-gray-700 mb-2">
+                                Imię i wiek dziecka <span class="text-coral">*</span>
+                            </label>
+                            <input type="text" id="child-info" name="childInfo" required placeholder="np. Leoś, 4 lata"
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-mint focus:ring-4 focus:ring-mint/20 outline-none transition-all font-semibold">
+                            <p class="error-msg hidden text-xs text-coral font-bold mt-1.5">Proszę podać imię oraz wiek dziecka.</p>
+                        </div>
+                    </div>
+
+                    <div class="grid grid-cols-1 sm:grid-cols-2 gap-6">
+                        <!-- Wybór rodzaju zajęć -->
+                        <div>
+                            <label for="class-type" class="block text-sm font-bold text-gray-700 mb-2">
+                                Rodzaj zajęć <span class="text-coral">*</span>
+                            </label>
+                            <select id="class-type" name="classType" required
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 bg-white focus:border-mint focus:ring-4 focus:ring-mint/20 outline-none transition-all font-semibold">
+                                <option value="Sensoplastyka">Sensoplastyka</option>
+                                <option value="Joga dla dzieci">Joga dla dzieci</option>
+                                <option value="Oba rodzaje zajęć">Oba rodzaje zajęć</option>
+                            </select>
+                        </div>
+
+                        <!-- Wybór grupy -->
+                        <div>
+                            <label for="group-select" class="block text-sm font-bold text-gray-700 mb-2">
+                                Wybór preferowanej grupy <span class="text-coral">*</span>
+                            </label>
+                            <select id="group-select" name="group" required
+                                class="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 bg-white focus:border-mint focus:ring-4 focus:ring-mint/20 outline-none transition-all font-semibold">
+                                <option value="Maluszki (1–3 lata)">Maluszki (1–3 lata)</option>
+                                <option value="Przedszkolaki (3–6 lat)">Przedszkolaki (3–6 lat)</option>
+                                <option value="Grupa integracyjna">Grupa integracyjna</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <!-- Dodatkowe informacje -->
+                    <div>
+                        <label for="notes" class="block text-sm font-bold text-gray-700 mb-2">
+                            Dodatkowe informacje / specjalne potrzeby dziecka (opcjonalnie)
+                        </label>
+                        <textarea id="notes" name="notes" rows="4" placeholder="Czy dziecko ma alergie pokarmowe, nadwrażliwość dotykową lub inne potrzeby, o których powinniśmy wiedzieć?"
+                            class="w-full px-4 py-3.5 rounded-2xl border-2 border-gray-200 focus:border-mint focus:ring-4 focus:ring-mint/20 outline-none transition-all font-semibold resize-none"></textarea>
+                    </div>
+
+                    <!-- Przycisk wysyłki -->
+                    <div class="pt-2 text-center">
+                        <button type="submit" class="w-full sm:w-auto inline-flex items-center justify-center gap-3 bg-coral hover:bg-[#ff6a50] text-white font-display font-bold text-xl px-12 py-4 rounded-full paint-shadow hover:-translate-y-1 transition-all duration-300">
+                            <i class="fa-solid fa-paper-plane"></i>
+                            Wyślij zgłoszenie
+                        </button>
+                    </div>
+                </form>
+            </div>
+
+        </div>
+    </section>
+
+    <!-- ==================== STOPKA ==================== -->
+    <footer class="bg-darkText text-white pt-14 pb-8">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="grid grid-cols-1 md:grid-cols-3 gap-10 pb-10 border-b border-gray-700">
+                
+                <!-- O nas -->
+                <div>
+                    <div class="flex items-center gap-2.5 mb-4">
+                        <div class="w-10 h-10 rounded-xl bg-gradient-to-br from-coral to-warmYellow flex items-center justify-center">
+                            <i class="fa-solid fa-paintbrush text-white"></i>
+                        </div>
+                        <span class="font-display text-2xl font-bold">Sensoplastyka</span>
+                    </div>
+                    <p class="text-gray-300 leading-relaxed">
+                        Zajęcia pełne wrażeń: dzieci malują, lepią i badają różne faktury w bezpiecznej atmosferze.
+                    </p>
+                </div>
+
+                <!-- Szybkie menu -->
+                <div>
+                    <h4 class="font-display text-xl font-bold mb-4 text-warmYellow">Szybkie menu</h4>
+                    <ul class="space-y-2.5 text-gray-300 font-semibold">
+                        <li><a href="#o-zajeciach" class="hover:text-coral transition-colors">O zajęciach</a></li>
+                        <li><a href="#co-robimy" class="hover:text-coral transition-colors">Co robimy?</a></li>
+                        <li><a href="#korzysci" class="hover:text-coral transition-colors">Korzyści</a></li>
+                        <li><a href="#prowadzaca" class="hover:text-coral transition-colors">Prowadząca</a></li>
+                        <li><a href="#zapisy" class="hover:text-coral transition-colors">Zapisy i kontakt</a></li>
+                    </ul>
+                </div>
+
+                <!-- Kontakt -->
+                <div>
+                    <h4 class="font-display text-xl font-bold mb-4 text-mint">Kontakt</h4>
+                    <ul class="space-y-3 text-gray-300 font-semibold">
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-phone text-coral"></i>
+                            <a href="tel:+48881739236" class="hover:text-white">881 739 236</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-envelope text-mint"></i>
+                            <a href="mailto:wyszyszynskacooperation@gmail.com" class="hover:text-white">wyszyszynskacooperation@gmail.com</a>
+                        </li>
+                        <li class="flex items-center gap-3">
+                            <i class="fa-solid fa-location-dot text-warmYellow"></i>
+                            <span>Dzierżoniów</span>
+                        </li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="pt-6 text-center text-sm text-gray-400 font-semibold">
+                &copy; 2026 Sensoplastyka – Zajęcia pełne wrażeń. Wszelkie prawa zastrzeżone.
+            </div>
+        </div>
+    </footer>
+
+    <!-- ==================== MODAL SZCZEGÓŁÓW AKTYWNOŚCI ==================== -->
+    <div id="activity-modal" class="hidden fixed inset-0 z-[100] bg-darkText/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-enter bg-white rounded-[2.5rem] max-w-lg w-full p-8 shadow-2xl relative border-4 border-warmYellow/40">
+            <button onclick="closeActivityModal()" aria-label="Zamknij okno" class="absolute top-5 right-5 w-10 h-10 rounded-full bg-gray-100 hover:bg-coral hover:text-white flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-xl"></i>
+            </button>
+            <div id="modal-icon" class="w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-5"></div>
+            <h3 id="modal-title" class="font-display text-2xl sm:text-3xl font-bold text-darkText mb-4"></h3>
+            <p id="modal-desc" class="text-gray-600 leading-relaxed mb-6 font-semibold"></p>
+            <ul id="modal-list" class="space-y-2.5 mb-8 text-gray-700 font-bold"></ul>
+            <a href="#zapisy" onclick="closeActivityModal()" class="block text-center bg-coral hover:bg-[#ff6a50] text-white font-display font-bold py-3.5 rounded-full shadow-md transition-colors">
+                Zapisz dziecko na zajęcia
+            </a>
+        </div>
+    </div>
+
+    <!-- ==================== MODAL POTWIERDZENIA FORMULARZA ==================== -->
+    <div id="success-modal" class="hidden fixed inset-0 z-[100] bg-darkText/50 backdrop-blur-sm flex items-center justify-center p-4">
+        <div class="modal-enter bg-white rounded-[2.5rem] max-w-md w-full p-8 text-center shadow-2xl border-4 border-mint/50">
+            <div class="w-20 h-20 rounded-full bg-mint/15 text-mint flex items-center justify-center text-4xl mx-auto mb-5">
+                <i class="fa-solid fa-check"></i>
+            </div>
+            <h3 class="font-display text-3xl font-bold text-darkText mb-3">Dziękujemy!</h3>
+            <p class="text-gray-600 font-semibold mb-5">
+                Twoje zgłoszenie zostało zapisane. Wkrótce skontaktujemy się, aby potwierdzić szczegóły.
+            </p>
+            <div id="summary-box" class="bg-cream rounded-2xl p-4 text-left text-sm text-gray-700 font-semibold space-y-1.5 mb-6 border border-warmYellow/40"></div>
+            <button onclick="closeSuccessModal()" class="w-full bg-mint hover:bg-teal-500 text-white font-display font-bold py-3.5 rounded-full shadow-md transition-colors">
+                Zamknij
+            </button>
+        </div>
+    </div>
+
+    <!-- ==================== JAVASCRIPT ==================== -->
+    <script>
+        // 1. MENU MOBILNE (HAMBURGER)
+        const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+        const mobileMenu = document.getElementById('mobile-menu');
+        const menuIcon = document.getElementById('menu-icon');
+        const mobileLinks = document.querySelectorAll('.mobile-link');
+
+        mobileMenuBtn.addEventListener('click', () => {
+            const isHidden = mobileMenu.classList.toggle('hidden');
+            menuIcon.className = isHidden ? 'fa-solid fa-bars text-2xl' : 'fa-solid fa-xmark text-2xl';
+        });
+
+        mobileLinks.forEach(link => {
+            link.addEventListener('click', () => {
+                mobileMenu.classList.add('hidden');
+                menuIcon.className = 'fa-solid fa-bars text-2xl';
+            });
+        });
+
+        // 2. MODAL SZCZEGÓŁÓW AKTYWNOŚCI („CO ROBIMY?”)
+        const activityData = {
+            malowanie: {
+                title: 'Malowanie rękami jak i różnymi przyborami',
+                desc: 'Dzieci poznają barwy i uczą się ich mieszania poprzez swobodną ekspresję bez oceniania i bez narzucania schematów.',
+                iconClass: 'bg-coral/15 text-coral',
+                iconHtml: '<i class="fa-solid fa-hand-sparkles"></i>',
+                items: [
+                    'Farby jadalne i zmywalne bezpieczne dla skóry',
+                    'Malowanie dłońmi, stopami, gąbkami i wałkami',
+                    'Stemplowanie z użyciem warzyw i owoców'
+                ]
+            },
+            masy: {
+                title: 'Zabawy masami sensorycznymi: pianka, kisiel, piasek kinetyczny',
+                desc: 'Różnorodne konsystencje (lepkie, sypkie, puszyste, mokre i suche) stymulują układ nerwowy i dają mnóstwo radości.',
+                iconClass: 'bg-mint/15 text-mint',
+                iconHtml: '<i class="fa-solid fa-cloud-meatball"></i>',
+                items: [
+                    'Domowy, pachnący kisiel i kolorowa pianka',
+                    'Piasek kinetyczny oraz masy plastyczne',
+                    'Przesypywanie, wałkowanie i wyciskanie kształtów'
+                ]
+            },
+            naturalne: {
+                title: 'Prace z materiałów naturalnych i recyklingowych',
+                desc: 'Rozwijamy wyobraźnię przestrzenną oraz uczymy szacunku do przyrody, wykorzystując skarby natury i przedmioty codziennego użytku.',
+                iconClass: 'bg-warmYellow/25 text-amber-600',
+                iconHtml: '<i class="fa-solid fa-seedling"></i>',
+                items: [
+                    'Kompozycje z liści, szyszek, kasztanów i patyków',
+                    'Kreatywne budowle z kartonów i rolek',
+                    'Wyklejanki z kolorowych nakrętek i tkanin'
+                ]
+            }
+        };
+
+        function openActivityModal(key) {
+            const data = activityData[key];
+            if (!data) return;
+
+            const iconEl = document.getElementById('modal-icon');
+            iconEl.className = `w-16 h-16 rounded-2xl flex items-center justify-center text-3xl mb-5 ${data.iconClass}`;
+            iconEl.innerHTML = data.iconHtml;
+
+            document.getElementById('modal-title').textContent = data.title;
+            document.getElementById('modal-desc').textContent = data.desc;
+
+            const listEl = document.getElementById('modal-list');
+            listEl.innerHTML = data.items.map(item => 
+                `<li class="flex items-start gap-2.5"><i class="fa-solid fa-circle-check text-mint mt-1"></i><span>${item}</span></li>`
+            ).join('');
+
+            document.getElementById('activity-modal').classList.remove('hidden');
+        }
+
+        function closeActivityModal() {
+            document.getElementById('activity-modal').classList.add('hidden');
+        }
+
+        // 3. INTERAKTYWNA TABLICA DO MALOWANIA PALCEM (HTML5 CANVAS)
+        const canvas = document.getElementById('sensory-canvas');
+        const ctx = canvas.getContext('2d');
+        const brushSizeInput = document.getElementById('brush-size');
+
+        let isDrawing = false;
+        let currentColor = '#FF7E67';
+        let lastX = 0;
+        let lastY = 0;
+
+        function resizeCanvas() {
+            const rect = canvas.parentElement.getBoundingClientRect();
+            // Zachowujemy obecny rysunek podczas zmiany rozmiaru okna
+            let tempImg = null;
+            if (canvas.width > 0 && canvas.height > 0) {
+                tempImg = canvas.toDataURL();
+            }
+            canvas.width = rect.width;
+            canvas.height = rect.height;
+            ctx.lineCap = 'round';
+            ctx.lineJoin = 'round';
+            if (tempImg) {
+                const img = new Image();
+                img.onload = () => ctx.drawImage(img, 0, 0, canvas.width, canvas.height);
+                img.src = tempImg;
+            }
+        }
+
+        window.addEventListener('load', resizeCanvas);
+        window.addEventListener('resize', resizeCanvas);
+
+        function getPointerPos(e) {
+            const rect = canvas.getBoundingClientRect();
+            const clientX = e.touches ? e.touches[0].clientX : e.clientX;
+            const clientY = e.touches ? e.touches[0].clientY : e.clientY;
+            return {
+                x: clientX - rect.left,
+                y: clientY - rect.top
+            };
+        }
+
+        function startDrawing(e) {
+            isDrawing = true;
+            const pos = getPointerPos(e);
+            lastX = pos.x;
+            lastY = pos.y;
+            // Rysowanie pojedynczej kropki przy kliknięciu
+            ctx.beginPath();
+            ctx.fillStyle = currentColor;
+            ctx.arc(lastX, lastY, brushSizeInput.value / 2, 0, Math.PI * 2);
+            ctx.fill();
+        }
+
+        function draw(e) {
+            if (!isDrawing) return;
+            e.preventDefault();
+            const pos = getPointerPos(e);
+            ctx.beginPath();
+            ctx.strokeStyle = currentColor;
+            ctx.lineWidth = brushSizeInput.value;
+            ctx.moveTo(lastX, lastY);
+            ctx.lineTo(pos.x, pos.y);
+            ctx.stroke();
+            lastX = pos.x;
+            lastY = pos.y;
+        }
+
+        function stopDrawing() {
+            isDrawing = false;
+        }
+
+        // Zdarzenia myszy
+        canvas.addEventListener('mousedown', startDrawing);
+        canvas.addEventListener('mousemove', draw);
+        window.addEventListener('mouseup', stopDrawing);
+
+        // Zdarzenia dotykowe (mobile/tablet)
+        canvas.addEventListener('touchstart', startDrawing, { passive: false });
+        canvas.addEventListener('touchmove', draw, { passive: false });
+        window.addEventListener('touchend', stopDrawing);
+
+        function setBrushColor(color, btn) {
+            currentColor = color;
+            document.querySelectorAll('.color-btn').forEach(b => b.classList.remove('ring-4'));
+            btn.classList.add('ring-4');
+        }
+
+        function clearCanvas() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        }
+
+        // 4. WALIDACJA I OBSŁUGA FORMULARZA ZAPISÓW
+        const form = document.getElementById('registration-form');
+
+        form.addEventListener('submit', (e) => {
+            e.preventDefault();
+            let isValid = true;
+
+            const requiredFields = [
+                { id: 'parent-name' },
+                { id: 'child-info' },
+                { id: 'contact-info' }
+            ];
+
+            requiredFields.forEach(field => {
+                const input = document.getElementById(field.id);
+                const errorMsg = input.nextElementSibling;
+                if (!input.value.trim()) {
+                    isValid = false;
+                    input.classList.add('border-coral');
+                    errorMsg.classList.remove('hidden');
+                } else {
+                    input.classList.remove('border-coral');
+                    errorMsg.classList.add('hidden');
+                }
+            });
+
+            if (!isValid) return;
+
+            // Zbieranie danych
+            const submission = {
+                parentName: document.getElementById('parent-name').value.trim(),
+                childInfo: document.getElementById('child-info').value.trim(),
+                contactInfo: document.getElementById('contact-info').value.trim(),
+                classType: document.getElementById('class-type').value,
+                group: document.getElementById('group-select').value,
+                notes: document.getElementById('notes').value.trim(),
+                date: new Date().toLocaleString('pl-PL')
+            };
+
+            // Zapis w localStorage
+            try {
+                const saved = JSON.parse(localStorage.getItem('sensoplastyka_zapisy') || '[]');
+                saved.push(submission);
+                localStorage.setItem('sensoplastyka_zapisy', JSON.stringify(saved));
+            } catch (err) {
+                console.warn('Nie udało się zapisać w localStorage', err);
+            }
+
+            // Podsumowanie w modalu
+            const summaryBox = document.getElementById('summary-box');
+            summaryBox.innerHTML = `
+                <p><span class="text-gray-500">Rodzic:</span> ${submission.parentName}</p>
+                <p><span class="text-gray-500">Dziecko:</span> ${submission.childInfo}</p>
+                <p><span class="text-gray-500">Kontakt:</span> ${submission.contactInfo}</p>
+                <p><span class="text-gray-500">Zajęcia:</span> ${submission.classType}</p>
+                <p><span class="text-gray-500">Grupa:</span> ${submission.group}</p>
+                ${submission.notes ? `<p><span class="text-gray-500">Uwagi:</span> ${submission.notes}</p>` : ''}
+            `;
+
+            document.getElementById('success-modal').classList.remove('hidden');
+            form.reset();
+        });
+
+        function closeSuccessModal() {
+            document.getElementById('success-modal').classList.add('hidden');
+        }
+
+        // 5. PRZEŁĄCZANIE ZAKŁADEK SPA (SENSOPLASTYKA / JOGA DLA DZIECI)
+        function switchTab(tab, scrollTop = false) {
+            const panelSenso = document.getElementById('panel-sensoplastyka');
+            const panelJoga = document.getElementById('panel-joga');
+            const btnSenso = document.getElementById('tab-btn-sensoplastyka');
+            const btnJoga = document.getElementById('tab-btn-joga');
+            const body = document.getElementById('page-body');
+            const headerCta = document.getElementById('header-cta');
+            const classTypeSelect = document.getElementById('class-type');
+
+            if (tab === 'joga') {
+                panelSenso.classList.add('hidden');
+                panelJoga.classList.remove('hidden', 'tab-panel-enter');
+                void panelJoga.offsetWidth;
+                panelJoga.classList.add('tab-panel-enter');
+
+                btnJoga.className = 'px-4 sm:px-5 py-2 rounded-full font-display font-semibold text-sm sm:text-base transition-all duration-300 bg-sage text-white shadow-md';
+                btnSenso.className = 'px-4 sm:px-5 py-2 rounded-full font-display font-semibold text-sm sm:text-base transition-all duration-300 text-gray-600 hover:text-coral';
+                body.classList.add('theme-joga');
+                if (headerCta) {
+                    headerCta.classList.remove('bg-coral', 'hover:bg-[#ff6a50]', 'shadow-coral/30');
+                    headerCta.classList.add('bg-sage', 'hover:bg-[#6a8b5f]', 'shadow-sage/30');
+                }
+                if (classTypeSelect) classTypeSelect.value = 'Joga dla dzieci';
+            } else {
+                panelJoga.classList.add('hidden');
+                panelSenso.classList.remove('hidden', 'tab-panel-enter');
+                void panelSenso.offsetWidth;
+                panelSenso.classList.add('tab-panel-enter');
+
+                btnSenso.className = 'px-4 sm:px-5 py-2 rounded-full font-display font-semibold text-sm sm:text-base transition-all duration-300 bg-coral text-white shadow-md';
+                btnJoga.className = 'px-4 sm:px-5 py-2 rounded-full font-display font-semibold text-sm sm:text-base transition-all duration-300 text-gray-600 hover:text-sage';
+                body.classList.remove('theme-joga');
+                if (headerCta) {
+                    headerCta.classList.remove('bg-sage', 'hover:bg-[#6a8b5f]', 'shadow-sage/30');
+                    headerCta.classList.add('bg-coral', 'hover:bg-[#ff6a50]', 'shadow-coral/30');
+                }
+                if (classTypeSelect) classTypeSelect.value = 'Sensoplastyka';
+                setTimeout(resizeCanvas, 60);
+            }
+
+            if (scrollTop) {
+                window.scrollTo({ top: 0, behavior: 'smooth' });
+            }
+        }
+
+        // 6. KĄCIK SPOKOJNEGO ODDECHU (WDECH - ZATRZYMAJ - WYDECH)
+        let breathingInterval = null;
+        let breathStep = 0;
+
+        function runBreathStep() {
+            const circle = document.getElementById('breath-circle');
+            const text = document.getElementById('breath-text');
+            const sub = document.getElementById('breath-sub');
+
+            if (breathStep === 0) {
+                text.textContent = 'Wdech';
+                sub.textContent = 'Nadmuchaj balonik...';
+                circle.style.transform = 'scale(1.45)';
+                circle.style.backgroundColor = '#D4E6CE';
+            } else if (breathStep === 1) {
+                text.textContent = 'Zatrzymaj';
+                sub.textContent = 'Chwilka spokoju...';
+                circle.style.transform = 'scale(1.45)';
+                circle.style.backgroundColor = '#CBE5F6';
+            } else {
+                text.textContent = 'Wydech';
+                sub.textContent = 'Wypuść powietrze...';
+                circle.style.transform = 'scale(0.95)';
+                circle.style.backgroundColor = '#E8F0E5';
+            }
+            breathStep = (breathStep + 1) % 3;
+        }
+
+        function toggleBreathing() {
+            const btn = document.getElementById('breath-toggle-btn');
+            const circle = document.getElementById('breath-circle');
+            const text = document.getElementById('breath-text');
+            const sub = document.getElementById('breath-sub');
+
+            if (breathingInterval) {
+                clearInterval(breathingInterval);
+                breathingInterval = null;
+                breathStep = 0;
+                circle.style.transform = 'scale(1)';
+                circle.style.backgroundColor = '#E8F0E5';
+                text.textContent = 'Gotowi?';
+                sub.textContent = 'Kliknij Start';
+                btn.innerHTML = '<i class="fa-solid fa-play"></i><span>Start</span>';
+            } else {
+                btn.innerHTML = '<i class="fa-solid fa-stop"></i><span>Stop</span>';
+                runBreathStep();
+                breathingInterval = setInterval(runBreathStep, 4000);
+            }
+        }
+    </script>
+</body>
+</html>
